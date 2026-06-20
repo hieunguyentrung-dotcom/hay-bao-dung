@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hãy bao dung,<br>bạn ơi — Ngữ liệu Dịch thuật</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1208;
+    --paper: #F7F2E8;
+    --aged: #EDE5D0;
+    --crease: #D4C9B0;
+    --rust: #7B3F00;
+    --rust-light: #B5651D;
+    --gold: #9B7B2E;
+    --gold-light: #C9A84C;
+    --muted: #5C4F3A;
+    --accent: #2C4A6E;
+    --page-bg: #EAE0CC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--page-bg);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,165,130,0.15) 27px, rgba(180,165,130,0.15) 28px);
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .page-wrapper { max-width: 780px; margin: 0 auto; }
+
+  .header-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--crease);
+  }
+  .source-badge {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    letter-spacing: 2px; color: var(--muted); text-transform: uppercase;
+  }
+  .source-badge span { color: var(--rust); font-weight: 700; }
+  .task-badge {
+    background: var(--rust); color: var(--paper);
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 2px;
+  }
+
+  .story-card {
+    background: var(--paper); border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06), 4px 4px 0 var(--crease);
+    overflow: hidden; position: relative;
+  }
+  .story-card::before {
+    content: ''; position: absolute; left: 72px; top: 0; bottom: 0;
+    width: 1px; background: rgba(181,101,29,0.25); pointer-events: none;
+  }
+
+  .title-block {
+    padding: 48px 56px 36px 88px;
+    border-bottom: 1px solid var(--crease); position: relative;
+  }
+  .title-number {
+    position: absolute; left: 0; top: 48px; width: 72px;
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    color: var(--rust-light); letter-spacing: 1px; text-transform: uppercase;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    height: 80px; display: flex; align-items: center; justify-content: center;
+  }
+  .story-title {
+    font-family: 'Playfair Display', serif; font-size: 40px;
+    font-weight: 900; color: var(--ink); line-height: 1.15;
+    letter-spacing: -0.5px; margin-bottom: 8px;
+  }
+  .story-subtitle {
+    font-size: 16px; font-style: italic; color: var(--muted);
+  }
+  .author-line {
+    margin-top: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .author-line::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .author-name {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--gold); letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  .story-body { padding: 36px 56px 44px 88px; }
+
+  .prose {
+    font-size: 18px; line-height: 1.9; color: var(--ink);
+    font-weight: 300; margin-bottom: 22px; text-align: justify;
+  }
+
+  .prose.opening::first-letter {
+    font-family: 'Playfair Display', serif; font-size: 72px;
+    font-weight: 900; float: left; line-height: 0.75;
+    margin-right: 8px; margin-top: 8px; color: var(--rust);
+  }
+
+  .scene-break {
+    text-align: center; color: var(--gold); font-size: 18px;
+    margin: 28px 0; letter-spacing: 12px;
+  }
+
+  .closing-prose {
+    font-size: 18px; line-height: 1.9; color: var(--ink);
+    font-weight: 300; margin-top: 24px; font-style: italic;
+    text-align: center; padding: 24px 32px;
+    border-top: 1px solid var(--crease);
+    border-bottom: 1px solid var(--crease);
+  }
+
+  .slang {
+    border-bottom: 1px dashed var(--rust-light);
+    color: var(--rust); cursor: help;
+  }
+
+  .page-footer {
+    margin-top: 32px; padding-top: 16px;
+    border-top: 1px solid var(--crease);
+    display: flex; justify-content: space-between;
+  }
+  .footer-text {
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    color: var(--muted); letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <div class="header-meta">
+    <div class="source-badge">Ngữ liệu dịch thuật  ·  <span>Trích: Sài Gòn Bao Nhớ</span>  ·  Đàm Hà Phú</div>
+    <div class="task-badge">Phiếu Thực hành & Đánh giá</div>
+  </div>
+
+  <div class="story-card">
+
+    <div class="title-block">
+      <div class="title-number">Ngữ liệu</div>
+      <div class="story-title">Hãy bao dung,<br>bạn ơi</div>
+      <div class="story-subtitle">Tản văn nghị luận — Góc nhìn về Sài Gòn</div>
+      <div class="author-line">
+        <div class="author-name">Đàm Hà Phú</div>
+      </div>
+    </div>
+
+    <div class="story-body">
+      <p class="prose opening">Mỗi lần tôi post một, hay nhiều câu chuyện về Sài Gòn hoặc liên quan đến người Sài Gòn, người miền Tây, mà tôi viết thì toàn chuyện vui thôi, mỗi lần như thế thì y như rằng luôn có vài <span class="slang" title="comment, bình luận (từ mượn tiếng Anh phiên âm)"><span class="slang" title="comment, bình luận (từ mượn tiếng Anh phiên âm)">còm men</span></span>, vài bạn inbox với ý tiêu cực hoặc muốn tôi phản ánh mặt trái của Sài Gòn. Có bạn còn dẫn link khắp nơi, trích nhật báo các tin cướp giật, hôi của, thói xấu... của Sài Gòn chèn vô, vừa muốn cho tôi xem để <span class="slang" title="trách móc, chỉ trích"><span class="slang" title="trách móc, chỉ trích">mắng vốn</span></span> rằng ông ơi, Sài Gòn của ông là vầy nè, bầy hầy lắm, không tốt đẹp như ông nghĩ đâu... lại vừa muốn cho người đọc của tôi cùng xem, các mẹ ơi, biết gì chưa, đừng tin cha này, Sài Gòn tệ lắm...</p>
+
+      <p class="prose">Tôi không biết các bạn làm thế để làm gì, nó giống như bạn dọn một tô canh chua cá bông lau ngon mắt lên bàn mời khách, bỗng có thằng nào nhìn vô nói, ôi cá này nó dơ lắm, nó toàn ăn @#$%^ thôi, dơ bẩn lắm... Tưởng tượng vậy để biết người nấu, chủ nhà và thực khách khác sẽ thấy người đó có duyên cỡ nào hén.</p>
+
+      <div class="scene-break">· · ·</div>
+
+      <p class="prose">Tôi sống ở Sài Gòn, chuyện ở Sài Gòn tôi biết, bạn biết, ai cũng biết, báo chí đưa tin hằng ngày mà, đâu cần thêm một tiếng chỉ trích chứ... Dĩ nhiên, ai cũng có quyền chỉ trích, nhưng chỉ trích đúng chỗ, đúng thời điểm mới được. Bạn có quyền chỉ trích Sài Gòn chứ, nhưng Sài Gòn là ai? Sài Gòn là bạn, là tôi, là chúng ta. Chúng ta đã làm gì cho Sài Gòn? Hay chúng ta đều vượt đèn đỏ, đều <span class="slang" title="tụ tập đông đúc, chen chúc"><span class="slang" title="tụ tập đông đúc, chen chúc">bu đen</span></span> trước cổng trường đón con mặc kệ kẹt xe, chúng ta chạy trên vỉa hè, lấn tuyến, đái bậy và xả rác... và lớn hơn nữa, chúng ta cũng ăn cắp thời gian và tiền bạc của công ty, của nhà nước, và lớn hơn nữa, chúng ta chẳng có trách nhiệm gì với đất nước, với thế hệ tương lai... vậy chúng ta có quyền gì chỉ trích chứ? Thay vì chỉ trích, chúng ta hãy chỉ thay đổi chính mình, chính mình, bằng cách tập có một con mắt bao dung với người, với đời.</p>
+
+      <div class="scene-break">· · ·</div>
+
+      <p class="prose">Bạn vào ở Sài Gòn hai mươi năm, đi đâu bạn cũng đi taxi vì bạn ghét xe ôm Sài Gòn, vì bạn thấy họ chạy ẩu, lấn tuyến, ngược chiều, đái bậy, chửi thề, <span class="slang" title="khạc nhổ, nói năng thiếu lịch sự"><span class="slang" title="khạc nhổ, nói năng thiếu lịch sự">phun nước bọt phèo phèo</span></span>, lừa khách ở quê lên, chỉ đường tào lao, <span class="slang" title="tính giá cắt cổ, lừa đảo khách hàng"><span class="slang" title="tính giá cắt cổ, lừa đảo khách hàng">chặt chém khách</span></span>... Có cả trăm thứ để bạn có thể ghét, thậm chí căm thù giới xe ôm Sài Gòn.</p>
+
+      <p class="closing-prose">Tôi vào ở Sài Gòn hai mươi năm, tôi thấy xe ôm Sài Gòn dễ thương.<br>Cho dù họ có tất cả các hành vi trên mà bạn nói, tôi vẫn thấy họ dễ thương.<br>Bởi bạn chỉ nhìn họ như xe ôm, tôi coi họ như người bạn mới quen,<br>tôi biết gia cảnh họ, tôi biết anh này tự hào có con học giỏi thi toán thành phố,<br>anh nọ buồn vì mẹ bịnh tiểu đường, tôi biết họ quê ở đâu,<br>tôi thậm chí ăn cơm, uống rượu với họ, tôi biết cuộc sống và suy nghĩ giản đơn của họ,<br>tôi thấy từ trong họ toát lên cái đẹp bình dị của cuộc sống, của Sài Gòn.<br>Cũng chính họ, những gã xe ôm mà bạn ghét, sau nhọc nhằn mưu sinh ở Sài Gòn,<br>là những tâm hồn, tuy thô mộc nhưng rất đỗi con người,<br>qua những câu chuyện mà tôi đã kể và sẽ kể cho bạn nghe.</p>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="footer-text">Trích: Đàm Hà Phú — Sài Gòn Bao Nhớ  ·  Ngữ liệu chính thức — Triết lý sống</div>
+    <div class="footer-text">House (1997) TQA  ·  COPES (Winne & Hadwin, 1998)</div>
+  </div>
+
+</div>
+</body>
+</html>
